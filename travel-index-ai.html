@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="通过自然语言查询浙江文旅产品热度、舆情、审美及历史采集数据。">
+<title>指数分析 · 浙江文旅产业指数</title>
+<link rel="stylesheet" href="components/travel-index/dashboard.css?v=07a8cce0859e">
+<link rel="stylesheet" href="components/travel-index/landscape.css?v=f05aa84e8851">
+<link rel="stylesheet" href="components/travel-index/ai.css?v=3b302b522896">
+<link rel="stylesheet" href="components/travel-index/index-revision.css?v=731bca8541e3">
+<script src="components/travel-index/ai.js?v=static-chat1" defer></script>
+<link rel="icon" href="favicon.ico?v=38b9272b0a85" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="components/travel-index/brand/favicon-32.png?v=38b9272b0a85">
+<link rel="icon" type="image/svg+xml" sizes="any" href="components/travel-index/brand/favicon.svg?v=38b9272b0a85">
+<link rel="apple-touch-icon" sizes="180x180" href="components/travel-index/brand/apple-touch-icon.png?v=38b9272b0a85">
+</head><body class="ai-shell">
+<a class="skip-link" href="#chatInput">跳到提问框</a>
+<header class="site-header"><div class="header-inner">
+ <a href="travel-index.html#rank" class="brand" aria-label="浙江文旅产业指数首页"><svg viewBox="0 0 48 38" aria-hidden="true"><path d="m3 27 21-24 7 7-15 17Z" fill="#087c68"/><path d="m18 27 17-18 11 18Z" fill="#26b994"/><path d="m2 30 21-5 23 5-23 7Z" fill="#125849"/><path d="m8 30 15-2 16 2M13 33l10-2 11 2" fill="none" stroke="#c5f2df" stroke-width=".8"/></svg><span>浙江文旅产业指数<small>ZHEJIANG CULTURAL AND TOURISM INDUSTRY INDEX</small></span></a>
+ <nav aria-label="主导航"><a href="travel-index.html#rank">指数榜单</a><a href="travel-index.html#compare">指数对比</a><a href="travel-index-ai.html" class="active" aria-current="page">指数分析 <span class="ai-nav-star">✦</span></a><a href="travel-index.html#methods">指数简介</a></nav>
+ <span class="edition"><i></i>演示版 · 含模拟数据</span>
+</div></header>
+<div class="ai-workspace">
+ <aside class="ai-sidebar" aria-label="对话列表">
+  <div class="ai-sidebar-title"><span class="ai-symbol">✦</span><strong>指数分析</strong><span class="ai-beta">BETA</span></div>
+  <button id="newConversation" class="ai-new">＋ <span>新对话</span></button>
+  <div class="ai-history-heading">最近对话 <span>保存在本机</span></div><div id="conversationHistory" class="ai-history"></div>
+  <div class="ai-sidebar-bottom"><span id="aiConnection" role="status"><i></i>开发中</span><a href="travel-index.html#rank">← 返回指数榜单</a></div>
+ </aside>
+ <main class="ai-main" id="aiMain">
+  <div class="ai-topbar"><div><strong id="conversationTitle">数据分析</strong><span id="productContext" hidden></span></div><button id="clearConversation" class="ai-clear" aria-label="清空当前对话" title="清空当前对话">清空对话</button></div>
+  <div class="ai-scroll" id="chatScroll">
+   <section id="chatWelcome" class="ai-welcome"><div class="ai-welcome-symbol" aria-hidden="true">✦</div><h1>指数分析</h1><p>查询热度、比较产品，了解游客的评价。</p><div id="questionSuggestions" class="ai-questions"></div></section>
+   <div id="chatMessages" aria-live="polite" class="ai-messages" aria-label="对话记录"></div>
+  </div>
+  <div class="ai-composer-area"><form id="chatForm" class="ai-composer"><label class="sr-only" for="chatInput">输入数据分析问题</label><textarea id="chatInput" rows="2" maxlength="4000" placeholder="例如：西湖和乌镇最近的热度有什么变化？"></textarea><div class="ai-composer-bottom"><span>支持连续追问</span><button type="button" id="stopAnalysis" class="ai-stop" hidden>■ 停止</button><button type="submit" id="sendQuestion" class="ai-send" aria-label="发送问题">发送 <span aria-hidden="true">↑</span></button></div></form><p class="ai-data-note">对话仅保存在当前浏览器中。</p><p class="ai-data-note ai-publisher">发布单位：中国旅游出版传媒集团旅游传播研究院　浙江省艺术时尚与产融创新联合会</p></div>
+ </main>
+</div>
+</body></html>

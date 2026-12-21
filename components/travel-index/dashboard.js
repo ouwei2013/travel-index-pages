@@ -450,5 +450,5 @@
  renderSummary();showRoute();$('#componentLoad').hidden=true;
  // Expose read-only inspection hooks for browser verification without a second data source.
  window.travelProductApp={state,catalog:D,loadDetail,ranked:()=>currentRanking?.rows||[],showRoute};
- $('#indexAiLink').onclick=e=>{e.preventDefault();toast('在线分析服务暂不可用，请使用指数对比或产品分析报告。')};
+
 })().catch(error=>{console.error('Travel index load failed',error);const banner=document.getElementById('componentLoad');banner.textContent='数据暂时无法加载，请刷新页面重试。';banner.classList.add('error')});
