@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="浙江文旅产品热度排行榜、用户评价与审美分析。支持产品详情、分享海报及图文报告。">
+<meta name="travel-catalog" content="data/catalog.json">
+<title>浙江文旅产业指数</title>
+<link rel="preload" as="image" href="components/travel-index/assets/hero-lake-desktop-820fa4a0107b.webp" imagesrcset="components/travel-index/assets/hero-lake-mobile-6fa08c3a9f24.webp 1000w, components/travel-index/assets/hero-lake-desktop-820fa4a0107b.webp 2048w" imagesizes="100vw">
+<link rel="stylesheet" href="components/travel-index/dashboard.css?v=07a8cce0859e">
+<link rel="stylesheet" href="components/travel-index/landscape.css?v=f05aa84e8851">
+<link rel="stylesheet" href="components/travel-index/index-revision.css?v=731bca8541e3">
+<script src="components/travel-index/hero.js?v=31207fd739b5" defer></script>
+<script src="components/travel-index/model.js?v=e61287984d6c" defer></script>
+<script src="components/travel-index/index-metrics.js?v=67f9ab9ddfb8" defer></script>
+<script src="components/travel-index/heat-scale.js?v=998874ee0efa" defer></script>
+<script src="components/travel-index/visuals.js?v=d19deda41cce" defer></script>
+<script src="components/travel-index/exports.js?v=614a0c29ba1b" defer></script>
+<script src="components/travel-index/dashboard.js?v=cb66dd549f91" defer></script>
+<meta name="travel-qr-script" content="components/travel-index/vendor/qrcode-79ec86f82856.js">
+<link rel="icon" href="favicon.ico?v=38b9272b0a85" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="components/travel-index/brand/favicon-32.png?v=38b9272b0a85">
+<link rel="icon" type="image/svg+xml" sizes="any" href="components/travel-index/brand/favicon.svg?v=38b9272b0a85">
+<link rel="apple-touch-icon" sizes="180x180" href="components/travel-index/brand/apple-touch-icon.png?v=38b9272b0a85">
+</head>
+<body>
+<a class="skip-link" href="#mainContent">跳到主要内容</a>
+<header class="site-header"><div class="header-inner">
+ <a href="#rank" class="brand" aria-label="浙江文旅产业指数首页"><svg viewBox="0 0 48 38" aria-hidden="true"><path d="m3 27 21-24 7 7-15 17Z" fill="#087c68"/><path d="m18 27 17-18 11 18Z" fill="#26b994"/><path d="m2 30 21-5 23 5-23 7Z" fill="#125849"/><path d="m8 30 15-2 16 2M13 33l10-2 11 2" fill="none" stroke="#c5f2df" stroke-width=".8"/></svg><span>浙江文旅产业指数<small>ZHEJIANG CULTURAL AND TOURISM INDUSTRY INDEX</small></span></a>
+ <nav aria-label="主导航"><a href="#rank" data-nav="rank">指数榜单</a><a href="#compare" data-nav="compare">指数对比</a><a href="#methods" id="indexAiLink" title="在线分析服务暂不可用">指数分析（暂停）</a><a href="#methods" data-nav="methods">指数简介</a></nav>
+ <span class="edition"><i></i>演示版</span>
+</div></header>
+<div id="componentLoad" class="load-banner" role="status">正在加载文旅产品指数…</div>
+<main id="mainContent" tabindex="-1">
+ <section id="rankingView" class="view" hidden>
+  <div class="ranking-hero" id="rankingHero">
+   <picture class="hero-landscape" aria-hidden="true"><img src="components/travel-index/assets/hero-lake-desktop-820fa4a0107b.webp" srcset="components/travel-index/assets/hero-lake-mobile-6fa08c3a9f24.webp 1000w, components/travel-index/assets/hero-lake-desktop-820fa4a0107b.webp 2048w" sizes="100vw" width="2048" height="731" fetchpriority="high" decoding="async" alt=""></picture>
+   <div class="hero-shade" aria-hidden="true"></div><canvas id="heroCanvas" aria-hidden="true"></canvas>
+   <div class="hero-inner"><h1>浙江文旅产业指数</h1><p class="hero-subtitle">热度<span>·</span>舆情<span>·</span>审美</p>
+    <form id="heroSearchForm" class="hero-search" role="search" aria-label="搜索监测产品"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><label for="heroSearch" class="sr-only">搜索产品名称或别名</label><input id="heroSearch" name="query" type="search" placeholder="搜索产品、景区、酒店或街区" autocomplete="off" enterkeyhint="search"><button type="submit">搜索 <span aria-hidden="true">↗</span></button></form>
+    <div class="hero-quick-search" aria-label="快捷搜索"><span>快捷搜索</span><button type="button" data-hero-query="宁波汤圆">宁波汤圆</button><button type="button" data-hero-query="横店影视城">横店影视城</button><button type="button" data-hero-query="天目里">天目里</button></div>
+   </div>
+   <div class="hero-bottom"><div class="hero-observation"><span>总体热度 <strong id="heroSignalValues"></strong></span><span class="hero-period" id="heroPeriod"></span></div><button id="heroMotionToggle" type="button" class="hero-motion-toggle" aria-pressed="false" aria-label="暂停首屏动效"><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">暂停动效</span></button></div>
+  </div>
+  <div class="container ranking-container">
+   <section class="ranking-panel" aria-labelledby="rankingTitle">
+    <div class="panel-heading"><div><h2 id="rankingTitle" tabindex="-1">产品排行榜</h2></div><div class="heading-actions"><button id="exportRanking" class="text-button">导出榜单 CSV</button><button id="rankingPoster" class="button button-dark">生成榜单海报 <span>↗</span></button></div></div>
+    <div class="category-tabs" id="rankCategories" aria-label="产品品类"></div>
+    <div class="rank-toolbar"><div class="metric-tabs" id="rankMetrics" aria-label="排行指标"></div><div class="rank-filters"><label class="sr-only" for="rankDate">榜单月份</label><select id="rankDate"></select><label class="search-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg><span class="sr-only">搜索产品名称或别名</span><input id="rankSearch" type="search" placeholder="搜索产品名称或别名"></label></div></div>
+    <div class="rank-mobile-sort"><label for="rankSort">排序</label><select id="rankSort"></select><button type="button" id="rankDirection" aria-label="切换排序方向">降序 ↓</button></div>
+    <div class="rank-context"><p id="rankingContext"></p><span id="rankingCount" role="status"></span></div>
+    <div class="ranking-table-wrap"><table class="ranking-table"><thead id="rankingColumns"></thead><tbody id="rankingRows"></tbody></table></div>
+    <div class="pagination"><p id="rankingFootnote"></p><div><button class="icon-button" id="rankPrev" aria-label="上一页">←</button><span id="rankPage"></span><button class="icon-button" id="rankNext" aria-label="下一页">→</button></div></div>
+   </section>
+   <div class="page-notes"><span>浅灰数值为演示值。</span><a href="#methods">查看指数简介与数据范围 ↗</a></div>
+   <div id="summaryStats" class="summary-strip"></div>
+  </div>
+ </section>
+ <section id="detailView" class="view" hidden><div class="container"><div class="breadcrumb"><a href="#rank">产品排行榜</a><span>/</span><span id="detailBreadcrumb"></span></div><div id="productHeader"></div><nav class="detail-tabs" id="detailTabs" aria-label="产品详情"></nav><div id="detailContent"></div></div></section>
+ <section id="compareView" class="view" hidden><div class="container simple-page">
+  <div class="section-index">02 / INDEX COMPARISON</div><h1>指数对比</h1><p class="page-description">选择同一品类的产品，对比热度、舆情或审美指数。</p>
+  <section class="surface compare-controls-panel">
+   <div class="compare-controls"><label>指数<select id="compareMetric"><option value="heat">热度指数</option><option value="sentiment">舆情指数</option><option value="aesthetic">审美指数</option></select></label><label>品类<select id="compareCategory"></select></label></div>
+   <details id="comparePicker" class="compare-picker" open><summary>选择对比产品 <span id="compareCount" class="compare-count">0 / 10</span></summary><label class="compare-search">搜索产品<input type="search" id="compareSearch" placeholder="搜索当前品类产品或别名"></label><div id="compareChoices"></div></details>
+   <div id="compareSelected" class="selection-tags"></div><p id="compareNote" class="muted-note" role="status"></p>
+  </section>
+  <section class="surface full-surface compare-results"><div class="surface-head compare-results-head"><div><h2>产品对照</h2><p id="comparePeriod"></p></div><div class="compare-actions"><button type="button" class="button button-dark" id="comparePoster" disabled>导出对比海报 ↗</button></div></div><div id="compareMatrix" class="comparison-table-wrap" tabindex="0" aria-label="产品维度对照表"></div></section>
+  <section class="surface full-surface" id="compareTrendPanel" hidden><div class="surface-head"><div><h2 id="compareTrendTitle">近10日走势</h2></div></div><div id="compareAxis"></div><div id="compareLegend" class="chart-legend"></div><div id="compareChart"></div></section>
+ </div></section>
+ <section id="methodsView" class="view" hidden><div class="container simple-page">
+  <div class="section-index">03 / ABOUT THE INDEX</div><h1>指数简介</h1>
+  <section class="surface index-intro"><h2>关于指数</h2><p>浙江文旅产业指数以浙江代表性文旅产品和场所为观察对象，从热度、舆情和审美三个方面跟踪传播表现与用户评价。平台提供品类榜单、同品类产品对比和评价维度分析，供行业研究和经营参考。</p><p class="index-publisher">发布单位：中国旅游出版传媒集团旅游传播研究院　浙江省艺术时尚与产融创新联合会</p></section>
+  <section class="index-calculations" aria-labelledby="calculationTitle"><h2 id="calculationTitle">指数计算</h2><div id="methodCards" class="method-grid"></div></section>
+ </div></section>
+</main>
+<footer class="site-footer"><div class="container"><div><strong>浙江文旅产业指数</strong><span class="publisher">发布单位：中国旅游出版传媒集团旅游传播研究院　浙江省艺术时尚与产融创新联合会</span></div><p id="footerPeriod"></p><div class="footer-links"><a href="travel-index-plan.html">监测名单与维度提案 ↗</a><a href="travel-index-api.html">API 文档 ↗</a><a href="#rank">返回榜单</a></div></div></footer>
+<div id="chartTooltip" class="chart-tooltip" role="tooltip" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="evidenceDialog" class="app-dialog evidence-dialog" aria-labelledby="evidenceTitle"><div class="dialog-heading"><h2 id="evidenceTitle">原文证据</h2><button class="icon-button" data-close-dialog aria-label="关闭原文">×</button></div><div id="evidenceControls" class="evidence-controls"></div><div id="evidenceBody"></div><div id="evidencePages" class="evidence-pagination"></div></dialog>
+<dialog id="posterDialog" class="app-dialog poster-dialog" aria-labelledby="posterTitle"><div class="dialog-heading"><div><span class="section-index">SHARE POSTER</span><h2 id="posterTitle">分享海报</h2></div><button class="icon-button" data-close-dialog aria-label="关闭海报">×</button></div><div id="posterPreview" class="poster-preview" role="status"></div><div class="dialog-actions"><button id="copyShareLink" class="button button-light">复制详情链接</button><button id="nativeShare" class="button button-light">分享图片</button><button id="downloadPoster" class="button button-dark">下载 PNG 海报</button></div><p class="muted-note">海报保留统计日期、指标口径和页面二维码。</p></dialog>
+<dialog id="reportDialog" class="app-dialog report-dialog" aria-labelledby="reportTitle"><div class="dialog-heading"><div><span class="section-index">PRODUCT REPORT</span><h2 id="reportTitle">产品分析报告</h2></div><button class="icon-button" data-close-dialog aria-label="关闭报告">×</button></div><div class="report-toolbar"><span id="reportStatus" role="status"></span><div><button id="downloadReport" class="button button-light">下载图文报告</button><button id="downloadReportPdf" class="button button-light" hidden>下载 PDF</button><button id="printReport" class="button button-dark">打印 / 存为 PDF</button></div></div><iframe id="reportFrame" title="产品图文分析报告预览" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></dialog>
+</body></html>

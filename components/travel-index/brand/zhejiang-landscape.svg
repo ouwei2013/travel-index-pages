@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 610" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a263b"/><stop offset="1" stop-color="#457970"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#20564f"/><stop offset="1" stop-color="#0c292e"/></linearGradient>
+  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#254d49"/><stop offset="1" stop-color="#0a2929"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#b0c49c" stop-opacity=".36"/><stop offset="1" stop-color="#b0c49c" stop-opacity="0"/></radialGradient>
+  <pattern id="ripples" width="140" height="30" patternUnits="userSpaceOnUse"><path d="M10 17h43m21 5h22m7-16h29" stroke="#b4d3a8" stroke-opacity=".16" stroke-width="1"/></pattern>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1600v610H0z"/>
+ <ellipse cx="1140" cy="186" rx="500" ry="218" fill="url(#glow)"/>
+ <circle cx="1230" cy="110" r="37" fill="#d5dbb4" opacity=".6"/>
+ <path d="M0 296q80-34 144-78t117-49q45 0 100 38t129 40q63-18 125-65t123-34q49 20 101 64t113 40q75-22 135-60t102-36q59 6 103 38t106 21q107-38 202-9v152H0Z" fill="#567d74" opacity=".67"/>
+ <path d="M0 289q84-23 145-67t118-33q48 20 114 73t122 38q69-27 124-41t129 3q77 25 133-7t101-28q68 12 133 52t135-11q70-43 116-45t130 53v123H0Z" fill="#355d59"/>
+ <path d="M0 316q117-1 204-49t183-18q69 32 134 60t171 1q89-21 160-8t170 11q97-45 173-37t187 37q115 25 218-24v110H0Z" fill="#234a46"/>
+ <path d="M0 354q176 11 350-6t273 7q146 19 282 1t265-2q219 20 430-15v271H0Z" fill="url(#water)"/>
+ <path d="M0 361h1600v249H0z" fill="url(#ripples)"/>
+ <path d="M89 404q261 13 571-8m-454 50q311 12 713-13m-530 58q377 7 719-18m-345 64q342-20 653-14" fill="none" stroke="#a2c4a0" stroke-opacity=".19"/>
+ <path d="M0 401q80-22 142 6t99 35q-55 23-112 40T0 523Zm1600-52q-75 3-119 20t-129 24q44 31 117 43t131 43Z" fill="#1b4740"/>
+ <path d="M0 486q85-18 152 8t138 44q37 19 87 72H0Zm1600-49q-59 11-121 44t-125 39q-54 26-88 90h334Z" fill="url(#hill)"/>
+ <g fill="#c9ae77" opacity=".72"><circle cx="91" cy="417" r="2"/><circle cx="117" cy="420" r="2"/><circle cx="144" cy="426" r="2"/><circle cx="160" cy="430" r="1.5"/><circle cx="1422" cy="402" r="2"/><circle cx="1448" cy="398" r="1.5"/><circle cx="1470" cy="392" r="2"/><circle cx="1493" cy="388" r="2"/><circle cx="1514" cy="383" r="1.5"/></g>
+</svg>

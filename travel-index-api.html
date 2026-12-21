@@ -1,0 +1,728 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API文档 · 浙江文旅指数</title><link rel="stylesheet" href="components/travel-index/api-docs.css?v=9aa3947b247a"><link rel="icon" href="favicon.ico?v=38b9272b0a85" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="components/travel-index/brand/favicon-32.png?v=38b9272b0a85">
+<link rel="icon" type="image/svg+xml" sizes="any" href="components/travel-index/brand/favicon.svg?v=38b9272b0a85">
+<link rel="apple-touch-icon" sizes="180x180" href="components/travel-index/brand/apple-touch-icon.png?v=38b9272b0a85">
+</head><body><aside class="docsrail"><a class="brand" href="travel-index.html">文旅观察<small>ZHEJIANG · SOCIAL ATLAS</small></a><nav aria-label="API文档目录"><a href="#endpoints">接口列表</a><a href="#schemas">字段结构</a><a href="#methods">计算口径</a><a href="#audience-doc">人群画像</a><a href="#conventions">数据约定</a></nav><a class="docback" href="travel-index.html">← 返回文旅指数</a></aside><main class="docmain"><header id="intro"><div class="eyebrow">ZHEJIANG · TOURISM DATA</div><h1>API文档</h1><span class="status">v1 草案 · REST接口尚未开放</span><p class="subtitle">查询标准关键词、热度、舆情、审美、原文证据和人群画像的接口定义、请求参数与响应示例。</p></header>
+<section class="docsection" id="endpoints"><h2>接口列表</h2><p class="caption">规划前缀：<code>/api/tourism/v1</code>。响应示例取自当前数据，但这些路径尚未实现；文档不提供在线试调用。</p><div class="docactions"><a href="components/travel-index/openapi-draft.json" download>下载OpenAPI草案</a></div><div class="searchbar"><input id="endpointSearch" aria-label="搜索计划接口" placeholder="搜索接口、参数或字段"><span class="caption" id="endpointCount">8 / 8 个计划接口</span></div><details class="endpoint" ><summary><span class="method">GET</span><span class="endpointname">/meta</span><span class="endpointdesc">数据版本与覆盖</span><span class="planned">尚未上线</span></summary><div class="endpointbody"><p class="caption">获取当前数据版本、监测范围、各平台缺失项及可用日期。</p><p class="caption">无查询参数。</p><div class="codehead"><span>规划请求（尚不能调用）</span><button class="copycode" data-copy="code1" type="button">复制示例</button></div><pre id="code1">GET /api/tourism/v1/meta</pre><div class="codehead"><span>计划响应示例（取自当前数据快照）</span><button class="copycode" data-copy="code2" type="button">复制示例</button></div><pre id="code2">{
+  &quot;data&quot;: {
+    &quot;component&quot;: &quot;zhejiang-tourism-index&quot;,
+    &quot;schema_version&quot;: &quot;1.0-snapshot&quot;,
+    &quot;analysis_date&quot;: &quot;2026-10-08&quot;,
+    &quot;data_as_of&quot;: &quot;2026-10-07&quot;,
+    &quot;data_url&quot;: &quot;/components/travel-index/data-20261008-4ffc17c02dd3.json&quot;,
+    &quot;data_sha256&quot;: &quot;304be1fb1a2074571066ccb900c69ab7419e9e6485742613e7bfe6cc5beff1f0&quot;,
+    &quot;api_status&quot;: &quot;planned&quot;,
+    &quot;api_documentation_url&quot;: &quot;/travel-index-api.html&quot;,
+    &quot;coverage&quot;: {
+      &quot;keywords&quot;: 39,
+      &quot;expressions&quot;: 85,
+      &quot;posts&quot;: 667,
+      &quot;comments&quot;: 5018,
+      &quot;official_daily_keywords&quot;: 38,
+      &quot;audience_source&quot;: &quot;douyin&quot;,
+      &quot;audience_keywords&quot;: 15
+    },
+    &quot;industry_period&quot;: {
+      &quot;start&quot;: &quot;2026-09-26&quot;,
+      &quot;end&quot;: &quot;2026-10-04&quot;,
+      &quot;available_days&quot;: 9
+    },
+    &quot;source_validation_sha256&quot;: &quot;8e90b52c9ca43dec968b66370eee5ca1a9679800a34ff5c64898cfdef963eddf&quot;,
+    &quot;source_analysis_version&quot;: &quot;2.0 category semantic agents&quot;
+  },
+  &quot;meta&quot;: {
+    &quot;schema_version&quot;: &quot;1.0-draft&quot;,
+    &quot;data_as_of&quot;: &quot;2026-10-07&quot;,
+    &quot;analysis_date&quot;: &quot;2026-10-08&quot;,
+    &quot;provisional&quot;: true
+  }
+}</pre></div></details><details class="endpoint" open><summary><span class="method">GET</span><span class="endpointname">/keywords</span><span class="endpointdesc">标准关键词列表</span><span class="planned">尚未上线</span></summary><div class="endpointbody"><p class="caption">列出39个标准关键词及85种表达的映射，可按品类筛选。</p><div class="tablewrap"><table><thead><tr><th>参数</th><th>位置 / 必填</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>category</td><td>query / 否</td><td>string</td><td>文档中的四类产品之一；可选：美食, 住宿, 景区, 商业街</td></tr><tr><td>q</td><td>query / 否</td><td>string</td><td>搜索标准词或别名</td></tr><tr><td>cursor</td><td>query / 否</td><td>string</td><td>上一页返回的不透明游标；首屏省略</td></tr><tr><td>limit</td><td>query / 否</td><td>integer</td><td>分页条数，默认50，最多100</td></tr></tbody></table></div><div class="codehead"><span>规划请求（尚不能调用）</span><button class="copycode" data-copy="code3" type="button">复制示例</button></div><pre id="code3">GET /api/tourism/v1/keywords</pre><div class="codehead"><span>计划响应示例（取自当前数据快照）</span><button class="copycode" data-copy="code4" type="button">复制示例</button></div><pre id="code4">{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;o01&quot;,
+      &quot;name&quot;: &quot;千岛湖鱼头&quot;,
+      &quot;category&quot;: &quot;美食&quot;,
+      &quot;aliases&quot;: [
+        &quot;千岛湖鱼头&quot;,
+        &quot;千岛湖鱼头汤&quot;
+      ],
+      &quot;heat_snapshot&quot;: 46.866691779740826,
+      &quot;heat_mask&quot;: &quot;douyin+wechat+weibo+xiaohongshu&quot;,
+      &quot;sentiment_score&quot;: 88.53244697689142,
+      &quot;aesthetic_score&quot;: 100,
+      &quot;post_n&quot;: 48,
+      &quot;comment_n&quot;: 238
+    }
+  ],
+  &quot;meta&quot;: {
+    &quot;schema_version&quot;: &quot;1.0-draft&quot;,
+    &quot;data_as_of&quot;: &quot;2026-10-07&quot;,
+    &quot;analysis_date&quot;: &quot;2026-10-08&quot;,
+    &quot;provisional&quot;: true
+  },
+  &quot;pagination&quot;: {
+    &quot;next_cursor&quot;: null,
+    &quot;has_more&quot;: false
+  }
+}</pre></div></details><details class="endpoint" ><summary><span class="method">GET</span><span class="endpointname">/keywords/{keyword_id}</span><span class="endpointdesc">关键词明细</span><span class="planned">尚未上线</span></summary><div class="endpointbody"><p class="caption">查询一个标准对象的热度快照、舆情、审美、文本样本量和平台覆盖。</p><div class="tablewrap"><table><thead><tr><th>参数</th><th>位置 / 必填</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>keyword_id</td><td>path / 是</td><td>string</td><td>标准对象ID，例如o01</td></tr></tbody></table></div><div class="codehead"><span>规划请求（尚不能调用）</span><button class="copycode" data-copy="code5" type="button">复制示例</button></div><pre id="code5">GET /api/tourism/v1/keywords/{keyword_id}</pre><div class="codehead"><span>计划响应示例（取自当前数据快照）</span><button class="copycode" data-copy="code6" type="button">复制示例</button></div><pre id="code6">{
+  &quot;data&quot;: {
+    &quot;id&quot;: &quot;o01&quot;,
+    &quot;name&quot;: &quot;千岛湖鱼头&quot;,
+    &quot;category&quot;: &quot;美食&quot;,
+    &quot;aliases&quot;: [
+      &quot;千岛湖鱼头&quot;,
+      &quot;千岛湖鱼头汤&quot;
+    ],
+    &quot;heat_snapshot&quot;: 46.866691779740826,
+    &quot;heat_mask&quot;: &quot;douyin+wechat+weibo+xiaohongshu&quot;,
+    &quot;sentiment_score&quot;: 88.53244697689142,
+    &quot;aesthetic_score&quot;: 100,
+    &quot;post_n&quot;: 48,
+    &quot;comment_n&quot;: 238,
+    &quot;sentiment&quot;: {
+      &quot;score&quot;: 88.53244697689142,
+      &quot;components&quot;: {
+        &quot;douyin:post&quot;: {
+          &quot;score&quot;: 95.83333333333333,
+          &quot;post_n&quot;: 12,
+          &quot;text_n&quot;: 12
+        },
+        &quot;xiaohongshu:post&quot;: {
+          &quot;score&quot;: 80,
+          &quot;post_n&quot;: 10,
+          &quot;text_n&quot;: 10
+        },
+        &quot;weibo:post&quot;: {
+          &quot;score&quot;: 84.61538461538461,
+          &quot;post_n&quot;: 26,
+          &quot;text_n&quot;: 26
+        },
+        &quot;douyin:comment&quot;: {
+          &quot;score&quot;: 91.66666666666667,
+          &quot;post_n&quot;: 6,
+          &quot;text_n&quot;: 9
+        },
+        &quot;xiaohongshu:comment&quot;: {
+          &quot;score&quot;: 93.76543209876543,
+          &quot;post_n&quot;: 9,
+          &quot;text_n&quot;: 66
+        },
+        &quot;weibo:comment&quot;: {
+          &quot;score&quot;: 82.37179487179488,
+          &quot;post_n&quot;: 6,
+          &quot;text_n&quot;: 32
+        }
+      },
+      &quot;type_scores&quot;: {
+        &quot;post&quot;: 86.81623931623932,
+        &quot;comment&quot;: 89.26796454574233
+      },
+      &quot;complete_types&quot;: true,
+      &quot;sample_text_n&quot;: 155,
+      &quot;sample_post_n&quot;: 48,
+      &quot;low_sample&quot;: false,
+      &quot;provisional&quot;: true
+    },
+    &quot;aesthetic&quot;: {
+      &quot;score&quot;: 100,
+      &quot;components&quot;: {
+        &quot;douyin:post&quot;: {
+          &quot;score&quot;: 100,
+          &quot;post_n&quot;: 2,
+          &quot;text_n&quot;: 2
+        },
+        &quot;xiaohongshu:post&quot;: {
+          &quot;score&quot;: 100,
+          &quot;post_n&quot;: 2,
+          &quot;text_n&quot;: 2
+        },
+        &quot;weibo:post&quot;: {
+          &quot;score&quot;: 100,
+          &quot;post_n&quot;: 4,
+          &quot;text_n&quot;: 4
+        },
+        &quot;douyin:comment&quot;: {
+          &quot;score&quot;: 100,
+          &quot;post_n&quot;: 1,
+          &quot;text_n&quot;: 1
+        },
+        &quot;xiaohongshu:comment&quot;: {
+          &quot;score&quot;: 100,
+          &quot;post_n&quot;: 2,
+          &quot;text_n&quot;: 2
+        },
+        &quot;weibo:comment&quot;: {
+          &quot;score&quot;: 100,
+          &quot;post_n&quot;: 2,
+          &quot;text_n&quot;: 12
+        }
+      },
+      &quot;type_scores&quot;: {
+        &quot;post&quot;: 100,
+        &quot;comment&quot;: 100
+      },
+      &quot;complete_types&quot;: true,
+      &quot;sample_text_n&quot;: 23,
+      &quot;sample_post_n&quot;: 13,
+      &quot;low_sample&quot;: false,
+      &quot;provisional&quot;: true
+    }
+  },
+  &quot;meta&quot;: {
+    &quot;schema_version&quot;: &quot;1.0-draft&quot;,
+    &quot;data_as_of&quot;: &quot;2026-10-07&quot;,
+    &quot;analysis_date&quot;: &quot;2026-10-08&quot;,
+    &quot;provisional&quot;: true
+  }
+}</pre></div></details><details class="endpoint" ><summary><span class="method">GET</span><span class="endpointname">/heat/daily</span><span class="endpointdesc">每日热度</span><span class="planned">尚未上线</span></summary><div class="endpointbody"><p class="caption">按总体、品类或关键词获取日值。计算标尺固定；Y轴缩放属于显示设置。</p><div class="tablewrap"><table><thead><tr><th>参数</th><th>位置 / 必填</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>scope</td><td>query / 否</td><td>string</td><td>查询层级；可选：overall, category, keyword</td></tr><tr><td>keyword_ids</td><td>query / 否</td><td>string</td><td>scope=keyword时提供，以逗号分隔，例如o01,o03</td></tr><tr><td>category</td><td>query / 否</td><td>string</td><td>文档中的四类产品之一；可选：美食, 住宿, 景区, 商业街</td></tr><tr><td>platform</td><td>query / 否</td><td>string</td><td>综合日度或官方平台；微博当前暂缺；可选：combined, wechat, douyin, weibo</td></tr><tr><td>start_date</td><td>query / 否</td><td>string</td><td>开始日期，YYYY-MM-DD</td></tr><tr><td>end_date</td><td>query / 否</td><td>string</td><td>结束日期，YYYY-MM-DD</td></tr></tbody></table></div><div class="codehead"><span>规划请求（尚不能调用）</span><button class="copycode" data-copy="code7" type="button">复制示例</button></div><pre id="code7">GET /api/tourism/v1/heat/daily</pre><div class="codehead"><span>计划响应示例（取自当前数据快照）</span><button class="copycode" data-copy="code8" type="button">复制示例</button></div><pre id="code8">{
+  &quot;data&quot;: {
+    &quot;scope&quot;: &quot;overall&quot;,
+    &quot;platform&quot;: &quot;combined&quot;,
+    &quot;points&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-09-26&quot;,
+        &quot;score&quot;: 45.03470104146567,
+        &quot;rebased&quot;: 100
+      },
+      {
+        &quot;date&quot;: &quot;2026-09-27&quot;,
+        &quot;score&quot;: 44.46850667604801,
+        &quot;rebased&quot;: 98.74275980005655
+      },
+      {
+        &quot;date&quot;: &quot;2026-09-28&quot;,
+        &quot;score&quot;: 43.76704852684506,
+        &quot;rebased&quot;: 97.18516502762299
+      },
+      {
+        &quot;date&quot;: &quot;2026-09-29&quot;,
+        &quot;score&quot;: 43.96950382842549,
+        &quot;rebased&quot;: 97.6347190313101
+      },
+      {
+        &quot;date&quot;: &quot;2026-09-30&quot;,
+        &quot;score&quot;: 44.67346908393533,
+        &quot;rebased&quot;: 99.19788085814596
+      },
+      {
+        &quot;date&quot;: &quot;2026-10-01&quot;,
+        &quot;score&quot;: 46.12099634270028,
+        &quot;rebased&quot;: 102.4121294826281
+      },
+      {
+        &quot;date&quot;: &quot;2026-10-02&quot;,
+        &quot;score&quot;: 46.5650193780763,
+        &quot;rebased&quot;: 103.3980870333781
+      },
+      {
+        &quot;date&quot;: &quot;2026-10-03&quot;,
+        &quot;score&quot;: 46.317896906134486,
+        &quot;rebased&quot;: 102.84934913520868
+      },
+      {
+        &quot;date&quot;: &quot;2026-10-04&quot;,
+        &quot;score&quot;: 45.79813762902637,
+        &quot;rebased&quot;: 101.69521850907319
+      }
+    ]
+  },
+  &quot;meta&quot;: {
+    &quot;schema_version&quot;: &quot;1.0-draft&quot;,
+    &quot;data_as_of&quot;: &quot;2026-10-07&quot;,
+    &quot;analysis_date&quot;: &quot;2026-10-08&quot;,
+    &quot;provisional&quot;: true
+  }
+}</pre></div></details><details class="endpoint" ><summary><span class="method">GET</span><span class="endpointname">/opinions/summary</span><span class="endpointdesc">舆情与审美汇总</span><span class="planned">尚未上线</span></summary><div class="endpointbody"><p class="caption">返回一个关键词已计算的综合得分、分项、标签计数与少样本标记。综合分同时考虑正文与评论；label_counts另按label_counts_scope说明计数范围。</p><div class="tablewrap"><table><thead><tr><th>参数</th><th>位置 / 必填</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>keyword_id</td><td>query / 是</td><td>string</td><td>标准关键词ID，例如o01；同义表达通过关键词列表映射</td></tr><tr><td>metric</td><td>query / 否</td><td>string</td><td>选择舆情或审美；可选：sentiment, aesthetic</td></tr></tbody></table></div><div class="codehead"><span>规划请求（尚不能调用）</span><button class="copycode" data-copy="code9" type="button">复制示例</button></div><pre id="code9">GET /api/tourism/v1/opinions/summary</pre><div class="codehead"><span>计划响应示例（取自当前数据快照）</span><button class="copycode" data-copy="code10" type="button">复制示例</button></div><pre id="code10">{
+  &quot;data&quot;: {
+    &quot;keyword_id&quot;: &quot;o01&quot;,
+    &quot;metric&quot;: &quot;sentiment&quot;,
+    &quot;score&quot;: 88.53244697689142,
+    &quot;components&quot;: {
+      &quot;douyin:post&quot;: {
+        &quot;score&quot;: 95.83333333333333,
+        &quot;post_n&quot;: 12,
+        &quot;text_n&quot;: 12
+      },
+      &quot;xiaohongshu:post&quot;: {
+        &quot;score&quot;: 80,
+        &quot;post_n&quot;: 10,
+        &quot;text_n&quot;: 10
+      },
+      &quot;weibo:post&quot;: {
+        &quot;score&quot;: 84.61538461538461,
+        &quot;post_n&quot;: 26,
+        &quot;text_n&quot;: 26
+      },
+      &quot;douyin:comment&quot;: {
+        &quot;score&quot;: 91.66666666666667,
+        &quot;post_n&quot;: 6,
+        &quot;text_n&quot;: 9
+      },
+      &quot;xiaohongshu:comment&quot;: {
+        &quot;score&quot;: 93.76543209876543,
+        &quot;post_n&quot;: 9,
+        &quot;text_n&quot;: 66
+      },
+      &quot;weibo:comment&quot;: {
+        &quot;score&quot;: 82.37179487179488,
+        &quot;post_n&quot;: 6,
+        &quot;text_n&quot;: 32
+      }
+    },
+    &quot;type_scores&quot;: {
+      &quot;post&quot;: 86.81623931623932,
+      &quot;comment&quot;: 89.26796454574233
+    },
+    &quot;complete_types&quot;: true,
+    &quot;sample_text_n&quot;: 155,
+    &quot;sample_post_n&quot;: 48,
+    &quot;low_sample&quot;: false,
+    &quot;provisional&quot;: true,
+    &quot;label_counts&quot;: {
+      &quot;excluded&quot;: 55,
+      &quot;positive&quot;: 84,
+      &quot;unknown&quot;: 76,
+      &quot;neutral&quot;: 18,
+      &quot;negative&quot;: 3,
+      &quot;mixed&quot;: 2
+    },
+    &quot;label_counts_scope&quot;: &quot;comment&quot;
+  },
+  &quot;meta&quot;: {
+    &quot;schema_version&quot;: &quot;1.0-draft&quot;,
+    &quot;data_as_of&quot;: &quot;2026-10-07&quot;,
+    &quot;analysis_date&quot;: &quot;2026-10-08&quot;,
+    &quot;provisional&quot;: true
+  }
+}</pre></div></details><details class="endpoint" ><summary><span class="method">GET</span><span class="endpointname">/aspects</span><span class="endpointdesc">品类维度与方面情感</span><span class="planned">尚未上线</span></summary><div class="endpointbody"><p class="caption">返回该品类发现的完整维度字典；若提供keyword_id，同时返回对应关键词的方面统计。</p><div class="tablewrap"><table><thead><tr><th>参数</th><th>位置 / 必填</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>category</td><td>query / 是</td><td>string</td><td>文档中的四类产品之一；可选：美食, 住宿, 景区, 商业街</td></tr><tr><td>keyword_id</td><td>query / 否</td><td>string</td><td>标准关键词ID，例如o01；同义表达通过关键词列表映射</td></tr><tr><td>aesthetic_only</td><td>query / 否</td><td>boolean</td><td>仅返回审美维度</td></tr></tbody></table></div><div class="codehead"><span>规划请求（尚不能调用）</span><button class="copycode" data-copy="code11" type="button">复制示例</button></div><pre id="code11">GET /api/tourism/v1/aspects</pre><div class="codehead"><span>计划响应示例（取自当前数据快照）</span><button class="copycode" data-copy="code12" type="button">复制示例</button></div><pre id="code12">{
+  &quot;data&quot;: {
+    &quot;category&quot;: &quot;美食&quot;,
+    &quot;keyword_id&quot;: &quot;o01&quot;,
+    &quot;dimensions&quot;: [
+      {
+        &quot;dimension_id&quot;: &quot;f01&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;味道与调味&quot;,
+        &quot;definition&quot;: &quot;标准食物的鲜香、甜咸辣酸、腥味、油腻感、汤汁风味及总体好吃程度；不包含别道菜的评价。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 97,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 90,
+          &quot;negative&quot;: 3,
+          &quot;neutral&quot;: 3,
+          &quot;mixed&quot;: 1
+        },
+        &quot;score&quot;: 94.84536082474227
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f02&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;口感与质地&quot;,
+        &quot;definition&quot;: &quot;食物软糯、脆酥、嫩滑、肥瘦、皮馅厚薄和嚼感等入口质地。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 22,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 22,
+          &quot;negative&quot;: 0,
+          &quot;neutral&quot;: 0,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 100
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f03&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;食材新鲜与品质&quot;,
+        &quot;definition&quot;: &quot;原料鲜活、选材、肉膏饱满、有机/品质主张及加工后品质；只记录原文主张，不核实来源事实。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 11,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 11,
+          &quot;negative&quot;: 0,
+          &quot;neutral&quot;: 0,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 100
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f04&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;正宗传承与家乡记忆&quot;,
+        &quot;definition&quot;: &quot;地域风味是否正宗、手工传统与工业化差异、童年家乡味和节俗关联。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 2,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 1,
+          &quot;negative&quot;: 0,
+          &quot;neutral&quot;: 1,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 75
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f05&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;价格与性价比&quot;,
+        &quot;definition&quot;: &quot;标准食物售价、优惠、贵便宜与价值感；不将整座城市物价直接归给食物。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 7,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 5,
+          &quot;negative&quot;: 1,
+          &quot;neutral&quot;: 1,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 78.57142857142857
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f06&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;份量与规格&quot;,
+        &quot;definition&quot;: &quot;标准食物个头、数量、肉量、分量及是否足够吃；只谈大小不自动正负。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 10,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 10,
+          &quot;negative&quot;: 0,
+          &quot;neutral&quot;: 0,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 100
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f07&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;制作方法与便利性&quot;,
+        &quot;definition&quot;: &quot;烹饪、手工包制、调料处理、速食加热、制作难易和食用方法；厨师人物赞美不算食物评价。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 1,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 0,
+          &quot;negative&quot;: 0,
+          &quot;neutral&quot;: 1,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 50
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f08&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;保存运输与鲜活保持&quot;,
+        &quot;definition&quot;: &quot;冷藏暂养、死亡损耗、到货状态、包装说明、外送保温等保存运输体验与建议。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 0,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 0,
+          &quot;negative&quot;: 0,
+          &quot;neutral&quot;: 0,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: null
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f09&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;食品安全与健康适配&quot;,
+        &quot;definition&quot;: &quot;食用不适、腐败与卫生担忧、添加剂、消化/减脂适配及安全提醒；UGC健康说法未经核实。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 1,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 0,
+          &quot;negative&quot;: 1,
+          &quot;neutral&quot;: 0,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 0
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f10&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;食物色泽与视觉食欲&quot;,
+        &quot;definition&quot;: &quot;食物汤色、色泽搭配与外观引发的食欲；只谈人物、摄影技术或餐厅装修的评价排除。&quot;,
+        &quot;aesthetic&quot;: true,
+        &quot;mentioned_text_n&quot;: 30,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 22,
+          &quot;negative&quot;: 0,
+          &quot;neutral&quot;: 8,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 86.66666666666667
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f11&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;造型摆盘与精致感&quot;,
+        &quot;definition&quot;: &quot;食物外形、完整度、褶纹、陈列摆盘及精致观感；不是餐厅建筑或家具审美。&quot;,
+        &quot;aesthetic&quot;: true,
+        &quot;mentioned_text_n&quot;: 4,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 4,
+          &quot;negative&quot;: 0,
+          &quot;neutral&quot;: 0,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 100
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f12&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;食用意愿与接受度&quot;,
+        &quot;definition&quot;: &quot;想吃、回购、偏爱或拒绝、不敢尝试、食用心理和伦理接受度；没有明确偏好的未尝过为中性。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 12,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 8,
+          &quot;negative&quot;: 0,
+          &quot;neutral&quot;: 4,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 83.33333333333333
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f13&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;购买渠道与获得便利&quot;,
+        &quot;definition&quot;: &quot;标准食物哪里能买、店名地址、配送、真空包装、供货可得与购买方便性；城市旅游交通排除。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 17,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 1,
+          &quot;negative&quot;: 1,
+          &quot;neutral&quot;: 15,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 50
+      },
+      {
+        &quot;dimension_id&quot;: &quot;f14&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;name&quot;: &quot;宣传与推荐可信度&quot;,
+        &quot;definition&quot;: &quot;针对标准食物推荐、排名、广告水军或体验落差的可信度评价；仅骂作者分析或拍摄不算食物评价。&quot;,
+        &quot;aesthetic&quot;: false,
+        &quot;mentioned_text_n&quot;: 6,
+        &quot;polarity_counts&quot;: {
+          &quot;positive&quot;: 2,
+          &quot;negative&quot;: 4,
+          &quot;neutral&quot;: 0,
+          &quot;mixed&quot;: 0
+        },
+        &quot;score&quot;: 33.333333333333336
+      }
+    ]
+  },
+  &quot;meta&quot;: {
+    &quot;schema_version&quot;: &quot;1.0-draft&quot;,
+    &quot;data_as_of&quot;: &quot;2026-10-07&quot;,
+    &quot;analysis_date&quot;: &quot;2026-10-08&quot;,
+    &quot;provisional&quot;: true
+  }
+}</pre></div></details><details class="endpoint" ><summary><span class="method">GET</span><span class="endpointname">/evidence</span><span class="endpointdesc">原文与方面证据</span><span class="planned">尚未上线</span></summary><div class="endpointbody"><p class="caption">查询帖子正文及一级评论的方面证据，保留来源和父帖关联；多维度会返回同一文本的多个证据片段。</p><div class="tablewrap"><table><thead><tr><th>参数</th><th>位置 / 必填</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>keyword_id</td><td>query / 否</td><td>string</td><td>标准关键词ID，例如o01；同义表达通过关键词列表映射</td></tr><tr><td>category</td><td>query / 否</td><td>string</td><td>文档中的四类产品之一；可选：美食, 住宿, 景区, 商业街</td></tr><tr><td>dimension_id</td><td>query / 否</td><td>string</td><td>必须结合品类使用该品类维度ID</td></tr><tr><td>label</td><td>query / 否</td><td>string</td><td>方面情感标签；可选：positive, negative, neutral, mixed, unknown, excluded</td></tr><tr><td>platform</td><td>query / 否</td><td>string</td><td>原文平台；可选：douyin, xiaohongshu, weibo</td></tr><tr><td>cursor</td><td>query / 否</td><td>string</td><td>上一页返回的不透明游标；首屏省略</td></tr><tr><td>limit</td><td>query / 否</td><td>integer</td><td>分页条数，默认50，最多100</td></tr></tbody></table></div><div class="codehead"><span>规划请求（尚不能调用）</span><button class="copycode" data-copy="code13" type="button">复制示例</button></div><pre id="code13">GET /api/tourism/v1/evidence</pre><div class="codehead"><span>计划响应示例（取自当前数据快照）</span><button class="copycode" data-copy="code14" type="button">复制示例</button></div><pre id="code14">{
+  &quot;data&quot;: [
+    {
+      &quot;fragment_id&quot;: &quot;food:1:0&quot;,
+      &quot;document_id&quot;: &quot;douyin:7687905924250354097:post:o06&quot;,
+      &quot;post_key&quot;: &quot;douyin:7687905924250354097&quot;,
+      &quot;object&quot;: &quot;杭州东坡肉&quot;,
+      &quot;category&quot;: &quot;美食&quot;,
+      &quot;platform&quot;: &quot;douyin&quot;,
+      &quot;kind&quot;: &quot;post&quot;,
+      &quot;dimension_id&quot;: &quot;f01&quot;,
+      &quot;aspect&quot;: &quot;味道与调味&quot;,
+      &quot;aesthetic&quot;: false,
+      &quot;label&quot;: &quot;positive&quot;,
+      &quot;quote&quot;: &quot;东坡肉香拽了&quot;,
+      &quot;date_raw&quot;: &quot;9月21日&quot;,
+      &quot;url&quot;: &quot;https://www.douyin.com/video/7687905924250354097&quot;,
+      &quot;analysis_method&quot;: &quot;subagent_semantic&quot;,
+      &quot;reason&quot;: &quot;&quot;,
+      &quot;text&quot;: &quot;西湖边好吃好玩的创意杭帮菜，酥皮番茄牛腩和东坡肉香拽了！#杭帮菜 #杭州美食 #杭州旅游 #烟火气小店 #东坡肉&quot;,
+      &quot;truncated&quot;: false
+    }
+  ],
+  &quot;meta&quot;: {
+    &quot;schema_version&quot;: &quot;1.0-draft&quot;,
+    &quot;data_as_of&quot;: &quot;2026-10-07&quot;,
+    &quot;analysis_date&quot;: &quot;2026-10-08&quot;,
+    &quot;provisional&quot;: true
+  },
+  &quot;pagination&quot;: {
+    &quot;next_cursor&quot;: null,
+    &quot;has_more&quot;: false
+  }
+}</pre></div></details><details class="endpoint" ><summary><span class="method">GET</span><span class="endpointname">/audience</span><span class="endpointdesc">人群画像</span><span class="planned">尚未上线</span></summary><div class="endpointbody"><p class="caption">按标准关键词返回各实际查询表达的人群画像。当前仅有抖音画像，不平均或累加别名占比。</p><div class="tablewrap"><table><thead><tr><th>参数</th><th>位置 / 必填</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>keyword_id</td><td>query / 是</td><td>string</td><td>标准关键词ID，例如o01；同义表达通过关键词列表映射</td></tr><tr><td>platform</td><td>query / 否</td><td>string</td><td>画像来源；尚无数据的平台返回availability=pending；可选：douyin, wechat, xiaohongshu, weibo</td></tr><tr><td>query</td><td>query / 否</td><td>string</td><td>可选：限定实际查询表达；省略则返回该标准关键词所有画像</td></tr></tbody></table></div><div class="codehead"><span>规划请求（尚不能调用）</span><button class="copycode" data-copy="code15" type="button">复制示例</button></div><pre id="code15">GET /api/tourism/v1/audience</pre><div class="codehead"><span>计划响应示例（取自当前数据快照）</span><button class="copycode" data-copy="code16" type="button">复制示例</button></div><pre id="code16">{
+  &quot;data&quot;: {
+    &quot;keyword_id&quot;: &quot;o01&quot;,
+    &quot;availability&quot;: &quot;available&quot;,
+    &quot;profiles&quot;: [
+      {
+        &quot;platform&quot;: &quot;douyin&quot;,
+        &quot;category&quot;: &quot;美食&quot;,
+        &quot;object&quot;: &quot;千岛湖鱼头&quot;,
+        &quot;query&quot;: &quot;千岛湖鱼头&quot;,
+        &quot;returned_keyword&quot;: &quot;千岛湖鱼头&quot;,
+        &quot;relationship&quot;: &quot;原词&quot;,
+        &quot;period_start&quot;: &quot;2026-09-20&quot;,
+        &quot;period_end&quot;: &quot;2026-09-29&quot;,
+        &quot;captured_date&quot;: &quot;2026-10-01&quot;,
+        &quot;scope_note&quot;: &quot;&quot;,
+        &quot;distributions&quot;: {
+          &quot;gender&quot;: [
+            {
+              &quot;name&quot;: &quot;男性&quot;,
+              &quot;share_percent&quot;: 58,
+              &quot;share_raw&quot;: &quot;58%&quot;,
+              &quot;tgi&quot;: 121,
+              &quot;tgi_raw&quot;: &quot;121&quot;,
+              &quot;order&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;女性&quot;,
+              &quot;share_percent&quot;: 42,
+              &quot;share_raw&quot;: &quot;42%&quot;,
+              &quot;tgi&quot;: 81,
+              &quot;tgi_raw&quot;: &quot;81&quot;,
+              &quot;order&quot;: 2
+            }
+          ],
+          &quot;age&quot;: [
+            {
+              &quot;name&quot;: &quot;18-23岁&quot;,
+              &quot;share_percent&quot;: 9.81,
+              &quot;share_raw&quot;: &quot;9.81%&quot;,
+              &quot;tgi&quot;: 86.82,
+              &quot;tgi_raw&quot;: &quot;86.82&quot;,
+              &quot;order&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;24-30岁&quot;,
+              &quot;share_percent&quot;: 16.29,
+              &quot;share_raw&quot;: &quot;16.29%&quot;,
+              &quot;tgi&quot;: 126.73,
+              &quot;tgi_raw&quot;: &quot;126.73&quot;,
+              &quot;order&quot;: 2
+            },
+            {
+              &quot;name&quot;: &quot;31-40岁&quot;,
+              &quot;share_percent&quot;: 31.14,
+              &quot;share_raw&quot;: &quot;31.14%&quot;,
+              &quot;tgi&quot;: 96.04,
+              &quot;tgi_raw&quot;: &quot;96.04&quot;,
+              &quot;order&quot;: 3
+            },
+            {
+              &quot;name&quot;: &quot;41-50岁&quot;,
+              &quot;share_percent&quot;: 19.81,
+              &quot;share_raw&quot;: &quot;19.81%&quot;,
+              &quot;tgi&quot;: 90.5,
+              &quot;tgi_raw&quot;: &quot;90.50&quot;,
+              &quot;order&quot;: 4
+            },
+            {
+              &quot;name&quot;: &quot;51岁+&quot;,
+              &quot;share_percent&quot;: 22.95,
+              &quot;share_raw&quot;: &quot;22.95%&quot;,
+              &quot;tgi&quot;: 106.57,
+              &quot;tgi_raw&quot;: &quot;106.57&quot;,
+              &quot;order&quot;: 5
+            }
+          ],
+          &quot;city&quot;: [
+            {
+              &quot;name&quot;: &quot;杭州&quot;,
+              &quot;share_percent&quot;: 23.49,
+              &quot;share_raw&quot;: &quot;23.49%&quot;,
+              &quot;tgi&quot;: 1735,
+              &quot;tgi_raw&quot;: &quot;1735.00&quot;,
+              &quot;order&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;上海&quot;,
+              &quot;share_percent&quot;: 16.27,
+              &quot;share_raw&quot;: &quot;16.27%&quot;,
+              &quot;tgi&quot;: 833,
+              &quot;tgi_raw&quot;: &quot;833.00&quot;,
+              &quot;order&quot;: 2
+            },
+            {
+              &quot;name&quot;: &quot;金华&quot;,
+              &quot;share_percent&quot;: 2.88,
+              &quot;share_raw&quot;: &quot;2.88%&quot;,
+              &quot;tgi&quot;: 337,
+              &quot;tgi_raw&quot;: &quot;337.00&quot;,
+              &quot;order&quot;: 3
+            },
+            {
+              &quot;name&quot;: &quot;苏州&quot;,
+              &quot;share_percent&quot;: 2.67,
+              &quot;share_raw&quot;: &quot;2.67%&quot;,
+              &quot;tgi&quot;: 163,
+              &quot;tgi_raw&quot;: &quot;163.00&quot;,
+              &quot;order&quot;: 4
+            },
+            {
+              &quot;name&quot;: &quot;宁波&quot;,
+              &quot;share_percent&quot;: 2.55,
+              &quot;share_raw&quot;: &quot;2.55%&quot;,
+              &quot;tgi&quot;: 270,
+              &quot;tgi_raw&quot;: &quot;270.00&quot;,
+              &quot;order&quot;: 5
+            }
+          ],
+          &quot;interest&quot;: [
+            {
+              &quot;name&quot;: &quot;时尚&quot;,
+              &quot;share_percent&quot;: 17.62,
+              &quot;share_raw&quot;: &quot;17.62%&quot;,
+              &quot;tgi&quot;: 127.17,
+              &quot;tgi_raw&quot;: &quot;127.17&quot;,
+              &quot;order&quot;: 1
+            },
+            {
+              &quot;name&quot;: &quot;美食&quot;,
+              &quot;share_percent&quot;: 11.87,
+              &quot;share_raw&quot;: &quot;11.87%&quot;,
+              &quot;tgi&quot;: 132.07,
+              &quot;tgi_raw&quot;: &quot;132.07&quot;,
+              &quot;order&quot;: 2
+            },
+            {
+              &quot;name&quot;: &quot;旅行&quot;,
+              &quot;share_percent&quot;: 6.16,
+              &quot;share_raw&quot;: &quot;6.16%&quot;,
+              &quot;tgi&quot;: 171.47,
+              &quot;tgi_raw&quot;: &quot;171.47&quot;,
+              &quot;order&quot;: 3
+            },
+            {
+              &quot;name&quot;: &quot;文化教育&quot;,
+              &quot;share_percent&quot;: 5.77,
+              &quot;share_raw&quot;: &quot;5.77%&quot;,
+              &quot;tgi&quot;: 100.66,
+              &quot;tgi_raw&quot;: &quot;100.66&quot;,
+              &quot;order&quot;: 4
+            },
+            {
+              &quot;name&quot;: &quot;运动&quot;,
+              &quot;share_percent&quot;: 5.73,
+              &quot;share_raw&quot;: &quot;5.73%&quot;,
+              &quot;tgi&quot;: 168.23,
+              &quot;tgi_raw&quot;: &quot;168.23&quot;,
+              &quot;order&quot;: 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  &quot;meta&quot;: {
+    &quot;schema_version&quot;: &quot;1.0-draft&quot;,
+    &quot;data_as_of&quot;: &quot;2026-10-07&quot;,
+    &quot;analysis_date&quot;: &quot;2026-10-08&quot;,
+    &quot;provisional&quot;: true
+  }
+}</pre></div></details><div class="placeholder" id="noEndpoint" hidden>没有匹配的计划接口</div></section>
+<section class="docsection" id="schemas"><h2>字段结构</h2><p class="caption">以下结构用于上方接口的响应数据。标准关键词使用id关联，方面证据使用dimension_id关联对应品类的维度。</p><details class="endpoint"><summary><strong>Keyword</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>id</td><td>string</td><td>标准对象ID；当前为o01至o39</td></tr><tr><td>name</td><td>string</td><td>见响应示例</td></tr><tr><td>category</td><td>string</td><td>美食、住宿、景区、商业街</td></tr><tr><td>aliases</td><td>array</td><td>见响应示例</td></tr><tr><td>heat_snapshot</td><td>number / null</td><td>见响应示例</td></tr><tr><td>heat_mask</td><td>string</td><td>参与快照的平台组合；不同组合不直接排名</td></tr><tr><td>sentiment_score</td><td>number / null</td><td>见响应示例</td></tr><tr><td>aesthetic_score</td><td>number / null</td><td>见响应示例</td></tr><tr><td>post_n</td><td>integer</td><td>见响应示例</td></tr><tr><td>comment_n</td><td>integer</td><td>见响应示例</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>HeatPoint</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>date</td><td>string</td><td>见响应示例</td></tr><tr><td>score</td><td>number / null</td><td>0—100，暂缺为null</td></tr><tr><td>rebased</td><td>number / null</td><td>首日=100的重设基准值，只用于综合总体走势；数值可超过100</td></tr><tr><td>missing_reason</td><td>string / null</td><td>见响应示例</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>OpinionSummary</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>score</td><td>number / null</td><td>0—100，暂缺为null</td></tr><tr><td>label_counts</td><td>object</td><td>见响应示例</td></tr><tr><td>sample_text_n</td><td>integer</td><td>见响应示例</td></tr><tr><td>sample_post_n</td><td>integer</td><td>见响应示例</td></tr><tr><td>low_sample</td><td>boolean</td><td>见响应示例</td></tr><tr><td>complete_types</td><td>boolean</td><td>有效正文与评论是否同时覆盖</td></tr><tr><td>components</td><td>object</td><td>按平台和文本类型保留分值、文本数、帖子数</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>Dimension</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>dimension_id</td><td>string</td><td>见响应示例</td></tr><tr><td>category</td><td>string</td><td>美食、住宿、景区、商业街</td></tr><tr><td>name</td><td>string</td><td>见响应示例</td></tr><tr><td>definition</td><td>string</td><td>见响应示例</td></tr><tr><td>aesthetic</td><td>boolean</td><td>是否为审美维度</td></tr><tr><td>mentioned_text_n</td><td>integer</td><td>见响应示例</td></tr><tr><td>polarity_counts</td><td>object</td><td>见响应示例</td></tr><tr><td>score</td><td>number / null</td><td>0—100，暂缺为null</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>Evidence</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>document_id</td><td>string</td><td>不透明对象×文本ID，不应自行拆分</td></tr><tr><td>post_key</td><td>string</td><td>父帖关联键</td></tr><tr><td>object</td><td>string</td><td>见响应示例</td></tr><tr><td>category</td><td>string</td><td>美食、住宿、景区、商业街</td></tr><tr><td>platform</td><td>string</td><td>douyin、xiaohongshu、weibo</td></tr><tr><td>kind</td><td>string</td><td>post、comment</td></tr><tr><td>dimension_id</td><td>string</td><td>见响应示例</td></tr><tr><td>aspect</td><td>string</td><td>见响应示例</td></tr><tr><td>aesthetic</td><td>boolean</td><td>是否为审美维度</td></tr><tr><td>quote</td><td>string</td><td>原文连续片段</td></tr><tr><td>text</td><td>string</td><td>采集到的完整可见文本，可能有截断</td></tr><tr><td>label</td><td>string</td><td>positive、negative、neutral、mixed、unknown、excluded</td></tr><tr><td>date_raw</td><td>string / null</td><td>来源显示的原始时间，不保证可解析成日期</td></tr><tr><td>url</td><td>string / null</td><td>见响应示例</td></tr><tr><td>truncated</td><td>boolean</td><td>见响应示例</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>AudienceRow</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>name</td><td>string</td><td>见响应示例</td></tr><tr><td>share_percent</td><td>number</td><td>见响应示例</td></tr><tr><td>share_raw</td><td>string</td><td>含百分号的原报占比，保留显示精度</td></tr><tr><td>tgi</td><td>number</td><td>平台原报TGI，允许大于100，不是人数</td></tr><tr><td>tgi_raw</td><td>string</td><td>见响应示例</td></tr><tr><td>order</td><td>integer</td><td>见响应示例</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>AudienceProfile</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>platform</td><td>string</td><td>douyin、wechat、xiaohongshu、weibo</td></tr><tr><td>object</td><td>string</td><td>见响应示例</td></tr><tr><td>category</td><td>string</td><td>美食、住宿、景区、商业街</td></tr><tr><td>query</td><td>string</td><td>见响应示例</td></tr><tr><td>returned_keyword</td><td>string</td><td>见响应示例</td></tr><tr><td>relationship</td><td>string</td><td>见响应示例</td></tr><tr><td>period_start</td><td>string</td><td>见响应示例</td></tr><tr><td>period_end</td><td>string</td><td>见响应示例</td></tr><tr><td>captured_date</td><td>string</td><td>见响应示例</td></tr><tr><td>scope_note</td><td>string</td><td>见响应示例</td></tr><tr><td>distributions</td><td>object</td><td>见响应示例</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>ResponseMeta</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>schema_version</td><td>string</td><td>见响应示例</td></tr><tr><td>data_as_of</td><td>string</td><td>见响应示例</td></tr><tr><td>analysis_date</td><td>string</td><td>见响应示例</td></tr><tr><td>provisional</td><td>boolean</td><td>见响应示例</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>Pagination</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>next_cursor</td><td>string / null</td><td>见响应示例</td></tr><tr><td>has_more</td><td>boolean</td><td>见响应示例</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>HeatSeries</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>scope</td><td>string</td><td>overall、category、keyword</td></tr><tr><td>platform</td><td>string</td><td>combined、wechat、douyin、weibo</td></tr><tr><td>keyword_id</td><td>string</td><td>见响应示例</td></tr><tr><td>category</td><td>string</td><td>美食、住宿、景区、商业街</td></tr><tr><td>points</td><td>array</td><td>见响应示例</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>AspectResponse</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>category</td><td>string</td><td>美食、住宿、景区、商业街</td></tr><tr><td>keyword_id</td><td>string / null</td><td>见响应示例</td></tr><tr><td>dimensions</td><td>array</td><td>见响应示例</td></tr></tbody></table></div></div></details><details class="endpoint"><summary><strong>AudienceResponse</strong><span class="endpointdesc">字段结构</span></summary><div class="endpointbody"><div class="tablewrap"><table><thead><tr><th>字段</th><th>类型</th><th>含义</th></tr></thead><tbody><tr><td>keyword_id</td><td>string</td><td>见响应示例</td></tr><tr><td>availability</td><td>string</td><td>available、pending、no_data</td></tr><tr><td>profiles</td><td>array</td><td>见响应示例</td></tr></tbody></table></div></div></details></section>
+<section class="docsection" id="methods"><h2>指标与文本分析口径</h2><ul class="doclist"><li>不同表达映射到文档中的39个标准关键词。微信、抖音的原始指数经ln(1+x)、冻结基准中位数/IQR与logistic映射到0—100；同一平台内固定别名集合等权归并。</li><li>关键词日度取固定可用平台平均，品类取固定对象面板平均，总体按平台流量赋权。当前联合总体日度为2026-09-26至2026-10-04，9个真实日期。图表Y轴缩放不会改变接口日值。</li><li>文本分析同时包含帖子正文和一级评论。先按品类发现评价及审美维度，再由子agent结合父帖语境逐条做语义解析。当前共5690条对象×原文记录，原生ID去重后为667篇帖子、5018条一级评论。</li><li>关键词综合分使用正文30%与评论70%；评论先在帖子内平均，再在平台内平均，再跨平台平均。缺一种有效文本类型时只使用已有类型，并通过complete_types=false标注。情感分布是原文标签计数，与层级加权分值分别解释。</li><li>正向100、负向0、中性与混合50；证据不足与无关文本保留但不计分。审美得分只使用明确审美评价，单纯描述不默认得分。审美关注率以有效评论为分母，另包含描述性审美提及。</li><li>小红书与微博互动代理为累计快照试算，不反推历史每日新增互动。不同平台组合或采集窗口的快照不直接排名。微博官方指数当前暂缺，后续补充。</li><li>少于20条评价或涉及少于5个帖子标少样本。逐条语义解析尚未经过独立人工准确率验证，provisional=true表示当前试算口径。</li></ul></section>
+<section class="docsection" id="audience-doc"><h2>人群画像的范围</h2><p class="caption">当前画像实际来自抖音创作者中心，覆盖15个标准关键词、21种查询表达。统计期为2026-09-20至2026-09-29，采集于2026-10-01（日本时间）。微信及其他平台画像待补充。</p><ul class="doclist"><li>仅展示城市，不含省份或城市级别；城市与兴趣最多前5项。年龄按页面从左到右前5组保留，性别为平台原报两组。</li><li>占比是区间快照，不拆成每日画像；前5项不重新归一化到100%。TGI允许大于100，不能当作人数。</li><li>缺少人群基数和跨查询用户去重信息，不平均或相加同义表达画像，不构造品类总体画像。范围较宽、同名地点或机构通过scope_note说明。</li></ul></section>
+<section class="docsection" id="conventions"><h2>缺失、日期与分页</h2><div class="tablewrap"><table><thead><tr><th>约定</th><th>处理方式</th></tr></thead><tbody><tr><td>缺失数值</td><td>返回null与原因，不用0替代；官方指数未收录与真实零值区分</td></tr><tr><td>缺失日期</td><td>日度序列仅返回实际观测日期，前端保留断点；当前并非所有平台都有相同窗口</td></tr><tr><td>时间</td><td>日值以平台统计日标记；date_raw保留原始时间，不能统一可靠解析的评论不生成历史每日曲线</td></tr><tr><td>分页（计划）</td><td>cursor是不透明游标，limit默认50、最多100；响应提供next_cursor与has_more</td></tr><tr><td>原文多重关联</td><td>同一文本可映射多个对象并包含多个维度；总体去重样本数不能由对象计数简单相加</td></tr><tr><td>鉴权与限流（计划）</td><td>尚未实现或确定；正式接口上线时发布要求，不在当前页面发放API密钥</td></tr><tr><td>更新状态</td><td>当前是固定版本的数据快照；后续新采集数据经校验后发布新版本，更新时间以meta为准</td></tr></tbody></table></div><p class="footnote">API文档版本：1.0.0-draft · 分析版本：2.0 category semantic agents · 本页不创建或模拟任何REST接口。</p></section></main><script src="components/travel-index/api-docs.js?v=bab6b13ea22b" defer></script></body></html>

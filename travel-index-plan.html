@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="target-registry" content="components/travel-index-plan/registry-20261109-4af09e48282a.json">
+<meta name="target-registry-compressed" content="components/travel-index-plan/registry-20261109-4af09e48282a.json.gz">
+<title>关键词与维度提案 · 浙江文旅</title>
+<link rel="stylesheet" href="components/travel-index-plan/plan.css?v=62ecaf4f7701">
+<link rel="icon" href="favicon.ico?v=38b9272b0a85" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="components/travel-index/brand/favicon-32.png?v=38b9272b0a85">
+<link rel="icon" type="image/svg+xml" sizes="any" href="components/travel-index/brand/favicon.svg?v=38b9272b0a85">
+<link rel="apple-touch-icon" sizes="180x180" href="components/travel-index/brand/apple-touch-icon.png?v=38b9272b0a85">
+</head>
+<body>
+<aside class="rail">
+  <a href="travel-index-plan.html#targets" class="brand">浙江文旅</a>
+  <nav aria-label="页面栏目">
+    <button data-page="targets" class="active">01 <span>关键词列表</span></button>
+    <button data-page="dimensions">02 <span>评价维度提案</span></button>
+    <button data-page="aesthetics">03 <span>审美维度提案</span></button>
+  </nav>
+</aside>
+<main>
+  <div class="topline"><span>浙江文旅产业指数</span><span id="saveStatus" role="status"></span></div>
+  <div id="loading" role="status">正在加载…</div>
+  <section id="targets" class="pane">
+    <header class="page-heading"><h1>关键词列表</h1><button class="secondary" id="exportFiltered">导出列表 CSV</button></header>
+    <div class="filterbar">
+      <label class="field">品类<select id="targetCategory"></select></label>
+      <label class="field">城市<select id="targetCity"></select></label>
+      <label class="field">等级<select id="targetGrade"></select></label>
+      <label class="field">范围<select id="targetSelection"><option value="selected">已选</option><option value="all">全部</option><option value="excluded">未选</option></select></label>
+      <label class="field" id="routeFilterField" hidden>所属线路<select id="targetRoute"><option value="all">全部线路</option></select></label>
+      <label class="field search">关键词<input id="targetSearch" type="search" placeholder="搜索名称、常用名或地名"></label>
+    </div>
+    <p id="targetCount" class="result-count" aria-live="polite"></p>
+    <div class="table-card"><div class="table-wrap"><table>
+      <thead><tr><th>选择</th><th>关键词</th><th>品类</th><th>地区</th><th>等级</th><th>类型 / 特色</th><th>所属线路</th></tr></thead>
+      <tbody id="targetRows"></tbody>
+    </table></div><div class="pagination"><button class="secondary" id="prevTargets">上一页</button><span id="pageInfo"></span><button class="secondary" id="nextTargets">下一页</button></div></div>
+  </section>
+  <section id="dimensions" class="pane" hidden>
+    <header class="page-heading"><h1>评价维度提案</h1><button class="secondary export-review">导出提案 JSON</button></header>
+    <div id="dimensionCategories" class="category-tabs" role="group" aria-label="评价品类"></div>
+    <div class="category-heading"><h2 id="dimensionCategoryName"></h2><span id="dimensionCount"></span></div>
+    <div id="dimensionCards" class="dimension-grid"></div>
+    <h3 class="optional-title" id="optionalTitle">备选维度</h3>
+    <div id="optionalDimensions" class="dimension-grid"></div>
+    <label class="field category-note">修改意见<textarea id="dimensionNote" rows="3"></textarea></label>
+  </section>
+  <section id="aesthetics" class="pane" hidden>
+    <header class="page-heading"><h1>审美维度提案</h1><button class="secondary export-review">导出提案 JSON</button></header>
+    <div id="aestheticCategories" class="category-tabs" role="group" aria-label="审美品类"></div>
+    <div class="category-heading"><h2 id="aestheticCategoryName"></h2><span id="aestheticCount"></span></div>
+    <div id="aestheticCards" class="aesthetic-grid"></div>
+    <label class="field category-note">修改意见<textarea id="aestheticNote" rows="3"></textarea></label>
+  </section>
+</main>
+<script src="components/travel-index-plan/plan.js?v=c8ba3da33077" defer></script>
+</body>
+</html>
